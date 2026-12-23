@@ -1,0 +1,17 @@
+{
+  "name": "scholarshelf",
+  "version": "1.0.0",
+  "description": "A college learning website where only the owner can upload courses and materials from any platform, and students can browse, take, and rate courses.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --no-warnings=ExperimentalWarning server.js",
+    "dev": "node --no-warnings=ExperimentalWarning --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "multer": "^2.0.2"
+  }
+}
