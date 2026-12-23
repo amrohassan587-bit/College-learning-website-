@@ -12,7 +12,7 @@ function renderAuthGate(root, ctx, setupRequired) {
         <h1>${setupRequired ? 'Claim Owner Account' : 'Instructor Sign In'}</h1>
         <p>${
           setupRequired
-            ? 'Set up the single owner account for ScholarShelf. Only you will be able to upload courses, add files, and manage the catalog.'
+            ? 'Set up the single owner account for Lumora. Only you will be able to upload courses, add files, and manage the catalog.'
             : 'This area is restricted to the site owner. Students can browse, take, and rate published courses without signing in.'
         }</p>
 

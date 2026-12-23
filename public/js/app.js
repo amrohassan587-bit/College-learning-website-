@@ -127,7 +127,7 @@ async function route() {
 
   try {
     if (pathname === '/' || pathname === '') {
-      document.title = 'ScholarShelf — Curated College Courses & Materials';
+      document.title = 'Lumora — Curated College Courses & Materials';
       setActiveNav('catalog');
       await renderCatalogView(appRoot, ctx);
     } else if (pathname.startsWith('/course/')) {
@@ -135,21 +135,21 @@ async function route() {
       setActiveNav('catalog');
       await renderCourseView(appRoot, courseId, ctx);
     } else if (pathname === '/my-learning') {
-      document.title = 'My Learning — ScholarShelf';
+      document.title = 'My Learning — Lumora';
       setActiveNav('my-learning');
       await renderMyLearningView(appRoot, ctx);
     } else if (pathname === '/admin' || pathname.startsWith('/admin/')) {
-      document.title = 'Instructor Studio — ScholarShelf';
+      document.title = 'Instructor Studio — Lumora';
       setActiveNav('admin');
       await renderAdminView(appRoot, ctx);
     } else {
-      document.title = 'Page Not Found — ScholarShelf';
+      document.title = 'Page Not Found — Lumora';
       setActiveNav('');
       appRoot.innerHTML = `
         <div class="container" style="padding: 72px 24px;">
           <div class="empty-state">
             <h3>Page not found</h3>
-            <p>The page you are looking for does not exist in ScholarShelf.</p>
+            <p>The page you are looking for does not exist in Lumora.</p>
             <a href="#/" class="btn btn-primary">Back to Courses</a>
           </div>
         </div>
@@ -202,7 +202,7 @@ function initPwa() {
   if (isStandalone) return;
 
   try {
-    if (localStorage.getItem('scholarshelf_install_dismissed') === '1') return;
+    if (localStorage.getItem('lumora_install_dismissed') === '1') return;
   } catch {
     // ignore
   }
@@ -210,7 +210,7 @@ function initPwa() {
   dismissBtn.addEventListener('click', () => {
     installBanner.classList.add('hidden');
     try {
-      localStorage.setItem('scholarshelf_install_dismissed', '1');
+      localStorage.setItem('lumora_install_dismissed', '1');
     } catch {
       // ignore
     }

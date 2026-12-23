@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'scholarshelf-shell-v1';
+const CACHE_NAME = 'lumora-shell-v1';
 
 const SHELL_ASSETS = [
   '/',

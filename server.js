@@ -953,7 +953,7 @@ app.use((err, _req, res, _next) => {
 
 const HOST = process.env.HOST || '0.0.0.0';
 app.listen(PORT, HOST, () => {
-  console.log(`ScholarShelf running at http://localhost:${PORT} (listening on ${HOST})`);
+  console.log(`Lumora running at http://localhost:${PORT} (listening on ${HOST})`);
   if (getSetupRequired()) {
     console.log('No owner account configured yet. Open #/admin to complete one-time owner setup.');
   }

@@ -161,7 +161,7 @@ function renderStageMedia(item, course) {
 export async function renderCourseView(root, courseId, ctx) {
   let data = await api.getCourse(courseId);
   let { course, items, reviews, ratingBreakdown, myReview } = data;
-  document.title = `${course.title} — ScholarShelf`;
+  document.title = `${course.title} — Lumora`;
 
   let activeItemId = items.length ? items[0].id : null;
   let selectedStars = myReview ? myReview.rating : 0;

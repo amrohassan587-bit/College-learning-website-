@@ -1,6 +1,6 @@
-const PROGRESS_KEY = 'scholarshelf_progress_v1';
-const BOOKMARKS_KEY = 'scholarshelf_bookmarks_v1';
-const STUDENT_NAME_KEY = 'scholarshelf_student_name';
+const PROGRESS_KEY = 'lumora_progress_v1';
+const BOOKMARKS_KEY = 'lumora_bookmarks_v1';
+const STUDENT_NAME_KEY = 'lumora_student_name';
 
 function readJson(key, fallback) {
   try {

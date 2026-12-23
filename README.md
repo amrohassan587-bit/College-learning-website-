@@ -1,4 +1,4 @@
-# ScholarShelf — College Learning Website
+# Lumora — College Learning Website
 
 A clean, owner-controlled learning library where **only the instructor (owner)** can upload courses and study materials from any platform, while **students** can freely browse, take courses, track their progress, and rate courses.
 
@@ -14,7 +14,7 @@ A clean, owner-controlled learning library where **only the instructor (owner)**
 - **Real Server-Side Authentication** — Passwords hashed with `scrypt` + per-user random salt, `HttpOnly` `SameSite=Lax` sessions stored as SHA-256 hashes in SQLite, and login rate limiting.
 - **Protected Endpoints** — Every create, edit, upload, reorder, publish, and delete endpoint strictly verifies the owner session server-side (`401 Unauthorized` otherwise).
 - **One-Time Owner Setup** — On first startup (if `ADMIN_EMAIL` / `ADMIN_PASSWORD` are not set), the first person to open `#/admin` creates the single owner account. That setup endpoint locks permanently (`403 Forbidden`) afterward.
-- **Add Courses From Any Platform** — Paste any course link and ScholarShelf auto-detects the platform and inline embed support.
+- **Add Courses From Any Platform** — Paste any course link and Lumora auto-detects the platform and inline embed support.
 - **File Uploads (up to 100 MB)** — Drag-and-drop PDFs, videos, audio, PowerPoint slides, Word/Excel docs, ZIP archives, images, notebooks, and text files. Stored safely under randomized filenames with an explicit extension allowlist and `X-Content-Type-Options: nosniff`.
 - **Drafts, Reordering & Moderation** — Keep unfinished courses as drafts (hidden from students), reorder curriculum lessons, upload custom cover artwork or pick from curated academic covers, and moderate student reviews.
 
@@ -67,14 +67,14 @@ Copy `.env.example` to `.env` (or configure in your hosting platform):
 
 ## Running on Android & iOS (Installable PWA)
 
-ScholarShelf is built as an installable **Progressive Web App (PWA)** with a native-style bottom tab bar, safe-area inset support for notched screens, touch-friendly controls, iOS auto-zoom prevention, and a service worker.
+Lumora is built as an installable **Progressive Web App (PWA)** with a native-style bottom tab bar, safe-area inset support for notched screens, touch-friendly controls, iOS auto-zoom prevention, and a service worker.
 
 1. **Deploy once over HTTPS** (phones require HTTPS to install PWAs and access your site from anywhere):
    - **Render (easiest):** Connect this GitHub repo in Render and deploy using the included `render.yaml` (includes a persistent disk so courses & uploaded files survive restarts, plus automatic HTTPS and `SECURE_COOKIES=true`).
    - **Docker (any VPS, Railway, Fly.io):**
      ```bash
-     docker build -t scholarshelf .
-     docker run -d -p 3000:3000 -v scholarshelf-data:/app/data --name scholarshelf scholarshelf
+     docker build -t lumora .
+     docker run -d -p 3000:3000 -v lumora-data:/app/data --name lumora lumora
      ```
 2. **Claim your owner account** at `https://<your-domain>/#/admin`.
 3. **Install on phones & tablets:**

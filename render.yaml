@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: scholarshelf
+    name: lumora
     runtime: node
     plan: starter
     buildCommand: npm ci --omit=dev
@@ -11,10 +11,10 @@ services:
       - key: SECURE_COOKIES
         value: "true"
       - key: DATA_DIR
-        value: /var/data/scholarshelf
+        value: /var/data/lumora
       - key: SEED_DEMO_COURSES
         value: "true"
     disk:
-      name: scholarshelf-data
-      mountPath: /var/data/scholarshelf
+      name: lumora-data
+      mountPath: /var/data/lumora
       sizeGB: 5
