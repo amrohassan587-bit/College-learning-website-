@@ -2,17 +2,6 @@
 
 A clean, owner-controlled learning library where **only the instructor (owner)** can upload courses and study materials from any platform, while **students** can freely browse, take courses, track their progress, and rate courses.
 
-## Access the Website
-
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/amrohassan587-bit/College-learning-website-)
-
-Click the button, sign in to Render, and Render builds this repo with the included `render.yaml` blueprint. You get a public HTTPS website URL. Open `<your-url>/#/admin` to claim your owner account.
-
-- Render plan: the blueprint uses the `starter` plan because it needs a persistent disk for the database and uploaded files.
-- After Render gives you your URL, add it here so it is easy to find:
-
-  **Live website:** *paste your Render URL here*
-
 ## Key Features
 
 ### For Students (Read, Take & Rate Only)
