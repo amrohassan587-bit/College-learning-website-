@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: scholarshelf
+    runtime: node
+    plan: starter
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SECURE_COOKIES
+        value: "true"
+      - key: DATA_DIR
+        value: /var/data/scholarshelf
+      - key: SEED_DEMO_COURSES
+        value: "true"
+    disk:
+      name: scholarshelf-data
+      mountPath: /var/data/scholarshelf
+      sizeGB: 5

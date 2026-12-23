@@ -2,12 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>ScholarShelf — Curated College Courses &amp; Materials</title>
     <meta
       name="description"
       content="Explore curated college courses, video lectures, and study materials from YouTube, Coursera, MIT OCW, edX, and instructor uploads—all in one quiet library."
     />
+    <meta name="theme-color" content="#1f4e46" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ScholarShelf" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -64,6 +71,19 @@
       </div>
     </div>
 
+    <div id="installBanner" class="install-banner hidden" role="region" aria-label="Install app">
+      <div class="container install-banner-inner">
+        <div class="install-banner-copy">
+          <strong>Install ScholarShelf</strong>
+          <span id="installBannerText">Add to your home screen for fast, full-screen access on Android and iOS.</span>
+        </div>
+        <div class="install-banner-actions">
+          <button type="button" class="btn btn-primary btn-sm hidden" id="installAppBtn">Install</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="dismissInstallBtn" aria-label="Dismiss install banner">Not now</button>
+        </div>
+      </div>
+    </div>
+
     <main id="appRoot" class="app-main" tabindex="-1"></main>
 
     <footer class="site-footer">
@@ -79,6 +99,30 @@
         </div>
       </div>
     </footer>
+
+    <!-- Mobile bottom tab bar (Android & iOS) -->
+    <nav class="mobile-tab-bar" id="mobileTabBar" aria-label="Mobile navigation">
+      <a href="#/" class="mobile-tab" data-route="catalog" id="mobileNavCourses">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+          <path d="M8 7h8" />
+        </svg>
+        <span>Courses</span>
+      </a>
+      <a href="#/my-learning" class="mobile-tab" data-route="my-learning" id="mobileNavMyLearning">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+        </svg>
+        <span>My Learning</span>
+      </a>
+      <a href="#/admin" class="mobile-tab" data-route="admin" id="mobileNavAdmin">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+        <span id="mobileNavAdminLabel">Instructor</span>
+      </a>
+    </nav>
 
     <div id="modalRoot" class="modal-root hidden" role="dialog" aria-modal="true"></div>
     <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="true"></div>

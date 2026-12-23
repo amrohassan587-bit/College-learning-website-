@@ -74,15 +74,18 @@ export function confirmDialog({ title, message, confirmText = 'Confirm', danger 
 
 export function updateAuthChrome() {
   const admin = state.meta.admin;
+  const mobileLabel = document.getElementById('mobileNavAdminLabel');
   if (admin) {
     adminBanner.classList.remove('hidden');
     adminBannerName.textContent = admin.name;
     navInstructorLabel.textContent = 'Studio';
+    if (mobileLabel) mobileLabel.textContent = 'Studio';
     navInstructor.classList.add('signed-in');
   } else {
     adminBanner.classList.add('hidden');
     adminBannerName.textContent = '';
     navInstructorLabel.textContent = 'Instructor';
+    if (mobileLabel) mobileLabel.textContent = 'Instructor';
     navInstructor.classList.remove('signed-in');
   }
 }
@@ -101,7 +104,7 @@ export function navigate(hash) {
 }
 
 function setActiveNav(routeName) {
-  document.querySelectorAll('.nav-link').forEach((link) => {
+  document.querySelectorAll('.nav-link, .mobile-tab').forEach((link) => {
     link.classList.toggle('active', link.dataset.route === routeName);
   });
 }
@@ -182,12 +185,76 @@ document.getElementById('bannerLogoutBtn').addEventListener('click', async () =>
   }
 });
 
+// PWA: Service Worker registration & Android/iOS Add to Home Screen banner
+function initPwa() {
+  if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
+
+  const installBanner = document.getElementById('installBanner');
+  const installText = document.getElementById('installBannerText');
+  const installBtn = document.getElementById('installAppBtn');
+  const dismissBtn = document.getElementById('dismissInstallBtn');
+  if (!installBanner) return;
+
+  const isStandalone =
+    window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (isStandalone) return;
+
+  try {
+    if (localStorage.getItem('scholarshelf_install_dismissed') === '1') return;
+  } catch {
+    // ignore
+  }
+
+  dismissBtn.addEventListener('click', () => {
+    installBanner.classList.add('hidden');
+    try {
+      localStorage.setItem('scholarshelf_install_dismissed', '1');
+    } catch {
+      // ignore
+    }
+  });
+
+  // Android Chrome / Edge native install prompt
+  let deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installText.textContent = 'Add to your home screen for fast, full-screen access.';
+    installBtn.classList.remove('hidden');
+    installBanner.classList.remove('hidden');
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    try {
+      await deferredPrompt.userChoice;
+    } finally {
+      deferredPrompt = null;
+      installBanner.classList.add('hidden');
+    }
+  });
+
+  // iOS Safari hint (no beforeinstallprompt event on iOS)
+  const ua = navigator.userAgent || '';
+  const isIos = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+  const isSafari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua);
+  if (isIos && isSafari) {
+    installText.textContent = 'On iPhone/iPad: tap Share, then "Add to Home Screen".';
+    installBtn.classList.add('hidden');
+    installBanner.classList.remove('hidden');
+  }
+}
+
 window.addEventListener('hashchange', () => {
   window.scrollTo({ top: 0, behavior: 'instant' });
   route();
 });
 
 (async function init() {
+  initPwa();
   try {
     await refreshMeta();
   } catch (err) {

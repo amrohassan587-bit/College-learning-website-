@@ -2103,12 +2103,168 @@ p {
   }
 }
 
+/* Install banner (Android & iOS PWA) */
+.install-banner {
+  background: var(--surface-warm);
+  border-bottom: 1px solid var(--border);
+  font-size: 13.5px;
+}
+
+.install-banner-inner {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.install-banner-copy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--ink-secondary);
+}
+
+.install-banner-copy strong {
+  color: var(--ink);
+}
+
+.install-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Mobile Bottom Tab Bar (shown on phones) */
+.mobile-tab-bar {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border);
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  justify-content: space-around;
+  align-items: center;
+}
+
+.mobile-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 48px;
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: color 0.16s var(--ease), background-color 0.16s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-tab.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.mobile-tab:active {
+  transform: scale(0.96);
+}
+
+/* Touch polish & notched screen safe areas */
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.site-header {
+  padding-top: env(safe-area-inset-top);
+  height: calc(var(--header-height) + env(safe-area-inset-top));
+}
+
 @media (max-width: 680px) {
+  body {
+    padding-bottom: calc(66px + env(safe-area-inset-bottom));
+  }
   .container {
     padding: 0 16px;
   }
+  .header-inner {
+    gap: 12px;
+  }
+  .brand-name {
+    font-size: 19px;
+  }
+  /* Instructor access lives cleanly in the mobile bottom tab bar */
+  .header-actions {
+    display: none;
+  }
+  .install-banner-inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+  .install-banner-copy {
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+  .install-banner-actions {
+    flex-shrink: 0;
+  }
+  .mobile-tab-bar {
+    display: flex;
+  }
+  .toast-root {
+    left: 16px;
+    right: 16px;
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    max-width: none;
+  }
+  /* Prevent iOS Safari from auto-zooming on input focus */
+  .input,
+  .select,
+  .textarea {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  .btn {
+    min-height: 42px;
+  }
+  .btn-sm {
+    min-height: 36px;
+    padding: 0 12px;
+  }
+  .search-controls-row {
+    gap: 8px;
+  }
+  .search-wrap {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .filter-select {
+    flex: 1 1 calc(50% - 4px);
+    min-width: 0;
+    height: 44px;
+    font-size: 15px;
+    padding: 8px 22px 8px 12px;
+  }
   .course-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
   .hero-stats {
     gap: 20px;
@@ -2133,12 +2289,50 @@ p {
     display: none;
   }
   .catalog-hero {
-    padding: 36px 0 26px;
+    padding: 28px 0 22px;
+  }
+  .page-header {
+    padding: 26px 0 20px;
+  }
+  .pdf-frame-wrap {
+    height: 420px;
+  }
+  .external-stage {
+    padding: 32px 20px;
   }
   .note-stage {
-    padding: 24px 20px;
+    padding: 22px 18px;
+  }
+  .stage-body {
+    padding: 16px 18px 18px;
   }
   .content-panel {
-    padding: 20px;
+    padding: 18px;
+  }
+  .rating-summary {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .site-footer {
+    padding: 22px 0;
+  }
+  .studio-tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .studio-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .studio-tab {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .stats-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .stat-tile {
+    padding: 14px;
   }
 }

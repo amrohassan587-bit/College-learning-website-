@@ -113,6 +113,7 @@ const uploadCover = multer({
 
 const app = express();
 app.disable('x-powered-by');
+app.set('trust proxy', 1);
 
 app.use((_req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -920,8 +921,19 @@ app.delete('/api/reviews/:id', auth.requireAdmin, (req, res) => {
   res.json({ ok: true });
 });
 
-// Static frontend files
-app.use(express.static(path.join(__dirname, 'public')));
+// Static frontend files (proper PWA headers for Android & iOS)
+app.use(
+  express.static(path.join(__dirname, 'public'), {
+    setHeaders: (res, filePath) => {
+      if (filePath.endsWith('.webmanifest')) {
+        res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+      } else if (filePath.endsWith('sw.js')) {
+        res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+        res.setHeader('Service-Worker-Allowed', '/');
+      }
+    },
+  })
+);
 
 // Fallback 404 for unknown API routes
 app.use('/api', (_req, res) => {
@@ -939,8 +951,9 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ error: 'An unexpected server error occurred.' });
 });
 
-app.listen(PORT, () => {
-  console.log(`ScholarShelf running at http://localhost:${PORT}`);
+const HOST = process.env.HOST || '0.0.0.0';
+app.listen(PORT, HOST, () => {
+  console.log(`ScholarShelf running at http://localhost:${PORT} (listening on ${HOST})`);
   if (getSetupRequired()) {
     console.log('No owner account configured yet. Open #/admin to complete one-time owner setup.');
   }

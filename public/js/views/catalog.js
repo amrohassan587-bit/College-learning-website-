@@ -121,7 +121,7 @@ export async function renderCatalogView(root, ctx) {
               type="search"
               id="catalogSearchInput"
               class="input search-input"
-              placeholder="Search by course title, code (e.g. CS 101), instructor, or topic…"
+              placeholder="Search title, code, or topic…"
               value="${escapeHtml(filterState.q)}"
               aria-label="Search courses"
             />
@@ -138,10 +138,10 @@ export async function renderCatalogView(root, ctx) {
           </select>
 
           <select id="catalogSortSelect" class="select filter-select" aria-label="Sort courses">
-            <option value="featured" ${filterState.sort === 'featured' ? 'selected' : ''}>Sort: Featured</option>
-            <option value="rating" ${filterState.sort === 'rating' ? 'selected' : ''}>Sort: Highest rated</option>
-            <option value="newest" ${filterState.sort === 'newest' ? 'selected' : ''}>Sort: Newest</option>
-            <option value="title" ${filterState.sort === 'title' ? 'selected' : ''}>Sort: Title A–Z</option>
+            <option value="featured" ${filterState.sort === 'featured' ? 'selected' : ''}>Featured</option>
+            <option value="rating" ${filterState.sort === 'rating' ? 'selected' : ''}>Top rated</option>
+            <option value="newest" ${filterState.sort === 'newest' ? 'selected' : ''}>Newest</option>
+            <option value="title" ${filterState.sort === 'title' ? 'selected' : ''}>Title A–Z</option>
           </select>
         </div>
 

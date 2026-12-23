@@ -47,18 +47,42 @@ Copy `.env.example` to `.env` (or configure in your hosting platform):
 ## Project Structure
 
 ```text
-├── server.js          # Express 5 API server, security headers, static serving
+├── Dockerfile         # Node 22 container with persistent /app/data volume
+├── render.yaml        # One-click Render HTTPS deployment blueprint
+├── server.js          # Express 5 API server, PWA headers, security headers
 ├── lib/
 │   ├── db.js          # SQLite schema initialization (node:sqlite)
 │   ├── auth.js        # scrypt hashing, sessions, cookies, rate limiting
 │   ├── media.js       # Platform detection, embed URLs, upload allowlists
 │   └── seed.js        # Starter college courses (idempotent)
 └── public/
-    ├── index.html     # SPA shell
-    ├── css/styles.css # Editorial academic Vanilla CSS design system
-    ├── assets/covers/ # Curated academic course cover artwork
-    └── js/            # API client, router, catalog, player, My Learning, Studio
+    ├── index.html           # PWA-ready SPA shell & mobile bottom tab bar
+    ├── manifest.webmanifest # Android & iOS installable app manifest
+    ├── sw.js                # Service Worker (offline shell, fresh /api)
+    ├── css/styles.css       # Editorial academic Vanilla CSS design system
+    ├── assets/icons/        # Crisp PNG app icons (iOS & Android maskable)
+    ├── assets/covers/       # Curated academic course cover artwork
+    └── js/                  # API client, router, catalog, player, My Learning, Studio
 ```
+
+## Running on Android & iOS (Installable PWA)
+
+ScholarShelf is built as an installable **Progressive Web App (PWA)** with a native-style bottom tab bar, safe-area inset support for notched screens, touch-friendly controls, iOS auto-zoom prevention, and a service worker.
+
+1. **Deploy once over HTTPS** (phones require HTTPS to install PWAs and access your site from anywhere):
+   - **Render (easiest):** Connect this GitHub repo in Render and deploy using the included `render.yaml` (includes a persistent disk so courses & uploaded files survive restarts, plus automatic HTTPS and `SECURE_COOKIES=true`).
+   - **Docker (any VPS, Railway, Fly.io):**
+     ```bash
+     docker build -t scholarshelf .
+     docker run -d -p 3000:3000 -v scholarshelf-data:/app/data --name scholarshelf scholarshelf
+     ```
+2. **Claim your owner account** at `https://<your-domain>/#/admin`.
+3. **Install on phones & tablets:**
+   - **Android (Chrome/Edge):** Open your live URL and tap **Install** on the banner (or menu `⋮` → **Add to Home screen / Install app**).
+   - **iOS (Safari):** Open your live URL, tap the **Share** button, then tap **Add to Home Screen**.
+
+### Quick Same-Wi-Fi Testing
+Because the server binds to `0.0.0.0`, while `npm start` is running on your computer, phones on the same Wi-Fi network can open `http://<your-computer-ip>:3000` to test the mobile layout immediately (full PWA install requires HTTPS).
 
 ## Security Notes
 - Uploaded files and the SQLite database live inside `data/` (gitignored). Back up `data/` periodically in production.
